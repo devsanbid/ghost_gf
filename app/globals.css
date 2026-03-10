@@ -1,26 +1,204 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Inter:wght@300;400;500;600&display=swap');
 @import "tailwindcss";
 
+/* ─── Horror-Romantic Theme ─── */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg-primary: #0b0613;
+  --bg-secondary: #110a1f;
+  --ai-bubble: #1b0f2a;
+  --user-bubble: #3a0d5c;
+  --accent-glow: #b14cff;
+  --accent-glow-dim: #8a2be2;
+  --text-primary: #e9d7ff;
+  --text-secondary: #b898e0;
+  --text-muted: #7a5ca0;
+  --border-glow: rgba(177, 76, 255, 0.3);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-background: var(--bg-primary);
+  --color-foreground: var(--text-primary);
+  --color-bg-secondary: var(--bg-secondary);
+  --color-ai-bubble: var(--ai-bubble);
+  --color-user-bubble: var(--user-bubble);
+  --color-accent: var(--accent-glow);
+  --color-accent-dim: var(--accent-glow-dim);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--text-muted);
+  --color-border-glow: var(--border-glow);
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-display: 'Cinzel Decorative', serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ─── Base ─── */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(177, 76, 255, 0.3) transparent;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  overflow: hidden;
+}
+
+/* ─── Fog overlay ─── */
+.fog-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.fog-overlay::before,
+.fog-overlay::after {
+  content: '';
+  position: absolute;
+  width: 200%;
+  height: 200%;
+  top: -50%;
+  left: -50%;
+  background: radial-gradient(ellipse at center, rgba(177, 76, 255, 0.03) 0%, transparent 70%);
+  animation: fogDrift 30s ease-in-out infinite alternate;
+}
+
+.fog-overlay::after {
+  animation-delay: -15s;
+  animation-direction: alternate-reverse;
+  background: radial-gradient(ellipse at center, rgba(138, 43, 226, 0.04) 0%, transparent 60%);
+}
+
+/* ─── Keyframes ─── */
+@keyframes fogDrift {
+  0% { transform: translate(-10%, -10%) rotate(0deg); }
+  33% { transform: translate(5%, -5%) rotate(2deg); }
+  66% { transform: translate(-5%, 5%) rotate(-1deg); }
+  100% { transform: translate(10%, 10%) rotate(1deg); }
+}
+
+@keyframes glowPulse {
+  0%, 100% { box-shadow: 0 0 15px rgba(177, 76, 255, 0.15), 0 0 30px rgba(177, 76, 255, 0.05); }
+  50% { box-shadow: 0 0 25px rgba(177, 76, 255, 0.25), 0 0 50px rgba(177, 76, 255, 0.1); }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes typingBounce {
+  0%, 60%, 100% { transform: translateY(0); }
+  30% { transform: translateY(-6px); }
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(100vh) scale(0); opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 0.6; }
+  100% { transform: translateY(-10vh) scale(1); opacity: 0; }
+}
+
+@keyframes subtleFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-4px); }
+}
+
+@keyframes borderGlow {
+  0%, 100% { border-color: rgba(177, 76, 255, 0.2); }
+  50% { border-color: rgba(177, 76, 255, 0.5); }
+}
+
+/* ─── Utility Classes ─── */
+.animate-fade-in-up {
+  animation: fadeInUp 0.5s ease-out forwards;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.4s ease-out forwards;
+}
+
+.animate-glow-pulse {
+  animation: glowPulse 3s ease-in-out infinite;
+}
+
+.animate-subtle-float {
+  animation: subtleFloat 4s ease-in-out infinite;
+}
+
+.animate-border-glow {
+  animation: borderGlow 3s ease-in-out infinite;
+}
+
+.typing-dot {
+  animation: typingBounce 1.4s ease-in-out infinite;
+}
+
+.typing-dot:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.typing-dot:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+/* ─── Glow Effects ─── */
+.glow-text {
+  text-shadow: 0 0 20px rgba(177, 76, 255, 0.5), 0 0 40px rgba(177, 76, 255, 0.2);
+}
+
+.glow-border {
+  box-shadow: 0 0 15px rgba(177, 76, 255, 0.15), inset 0 0 15px rgba(177, 76, 255, 0.05);
+}
+
+.glow-border-strong {
+  box-shadow: 0 0 20px rgba(177, 76, 255, 0.3), inset 0 0 20px rgba(177, 76, 255, 0.1);
+}
+
+/* ─── Message Bubbles ─── */
+.message-bubble-ai {
+  background: linear-gradient(135deg, var(--ai-bubble) 0%, rgba(27, 15, 42, 0.8) 100%);
+  border: 1px solid rgba(177, 76, 255, 0.1);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3), 0 0 15px rgba(177, 76, 255, 0.05);
+  transition: box-shadow 0.3s ease;
+}
+
+.message-bubble-ai:hover {
+  box-shadow: 0 4px 25px rgba(0, 0, 0, 0.4), 0 0 25px rgba(177, 76, 255, 0.12);
+}
+
+.message-bubble-user {
+  background: linear-gradient(135deg, var(--user-bubble) 0%, rgba(58, 13, 92, 0.8) 100%);
+  border: 1px solid rgba(177, 76, 255, 0.15);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3), 0 0 15px rgba(177, 76, 255, 0.08);
+  transition: box-shadow 0.3s ease;
+}
+
+.message-bubble-user:hover {
+  box-shadow: 0 4px 25px rgba(0, 0, 0, 0.4), 0 0 25px rgba(177, 76, 255, 0.15);
+}
+
+/* Custom scrollbar for Webkit */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(177, 76, 255, 0.3);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(177, 76, 255, 0.5);
 }
