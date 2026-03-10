@@ -4,7 +4,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "Luna 👻 — Ghost Friend",
   description:
-    "A haunted romance — talk to Luna, your ghost girlfriend who watches over you from the spirit world.",
+    "sandesh ko girlfriend",
 };
 
 export default function RootLayout({
